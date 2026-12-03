@@ -1,4 +1,3 @@
-
 /*
   B31OT COOPERATIVE TEMPERATURE MONITORING
   ESP32-C3 SENSOR FIRMWARE - LIGHT SLEEP
@@ -9,6 +8,11 @@
   Sensor 1: #define SENSOR_ID 1
   Sensor 2: #define SENSOR_ID 2
 
+  DUTY_CYCLE 1 = optimised build (light sleep between samples)
+  DUTY_CYCLE 0 = always-awake baseline (same 5 s workload, no sleep)
+
+  The board's blue LED (GPIO 8) is active-low.
+
   Uses the ESP32-C3 internal chip temperature sensor.
 */
 
@@ -17,11 +21,13 @@
 #include <esp_wifi.h>
 #include <esp_sleep.h>
 #include <esp_timer.h>
+#include "driver/gpio.h"
 
-#define SENSOR_ID 2              // CHANGE TO 2 ON SENSOR 2
+#define SENSOR_ID 2              // 1 on Sensor 1, 2 on Sensor 2
+#define DUTY_CYCLE 1             // 1 = light sleep, 0 = always-awake baseline
 
 #define LED_PIN 8
-#define LED_ACTIVE_HIGH true
+#define LED_ACTIVE_HIGH false    // blue LED lights when the pin is LOW
 
 #define ESPNOW_CHANNEL 1
 #define SAMPLE_INTERVAL_MS 5000
@@ -356,6 +362,12 @@ void enterLightSleep(uint64_t cycleStartUs) {
 
   uint64_t sleepUs = intervalUs - elapsedUs;
 
+  // Baseline: wait out the rest of the cycle with the radio on.
+  if (!DUTY_CYCLE) {
+    delay(sleepUs / 1000);
+    return;
+  }
+
   Serial.printf(
     "Light sleep: %.3f seconds\n",
     sleepUs / 1000000.0
@@ -365,7 +377,14 @@ void enterLightSleep(uint64_t cycleStartUs) {
 
   esp_sleep_enable_timer_wakeup(sleepUs);
 
+  // Hold the LED pin during light sleep, otherwise the pin is
+  // disconnected and the indicator LED goes out while asleep.
+  gpio_hold_en((gpio_num_t)LED_PIN);
+
   esp_err_t result = esp_light_sleep_start();
+
+  // Release the pin so the LED can be changed again.
+  gpio_hold_dis((gpio_num_t)LED_PIN);
 
   if (result != ESP_OK) {
     Serial.printf(
