@@ -1,0 +1,935 @@
+[
+    {
+        "id": "61b5947659e38c7e",
+        "type": "tab",
+        "label": "Group 6 IoT project",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7e63315593b50493",
+        "type": "ui-base",
+        "name": "IoT Monitoring System.",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "3280dbdd167eaee4",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "e16483b0e28a5107",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "7e63315593b50493",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "3280dbdd167eaee4",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": false,
+        "disabled": false
+    },
+    {
+        "id": "8a799da3fd1ae348",
+        "type": "ui-group",
+        "name": "Chip temperature",
+        "page": "e16483b0e28a5107",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": false,
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "f08bd842a5b5aafd",
+        "type": "ui-group",
+        "name": "LED control",
+        "page": "e16483b0e28a5107",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": false,
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "fdb129b08da5589b",
+        "type": "mqtt-broker",
+        "name": "mqtt broker",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "8380f3539141021a",
+        "type": "ui-page",
+        "name": "IoT Monitoring",
+        "ui": "7e63315593b50493",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "3280dbdd167eaee4",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "98104007b495d333",
+        "type": "ui-group",
+        "name": "Sensor Temperatures",
+        "page": "8380f3539141021a",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "ae7c37b1620c87b2",
+        "type": "ui-group",
+        "name": "Alarm Status",
+        "page": "8380f3539141021a",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "19e132e445cc7f4f",
+        "type": "ui-group",
+        "name": "Threshold Controls",
+        "page": "8380f3539141021a",
+        "width": "12",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "0df46477bb7625d8",
+        "type": "ui-group",
+        "name": "Connection Status",
+        "page": "8380f3539141021a",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "b917b9124af5e407",
+        "type": "mqtt in",
+        "z": "61b5947659e38c7e",
+        "name": "",
+        "topic": "iot/sensor/1/data",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "fdb129b08da5589b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 60,
+        "wires": [
+            [
+                "4171f714463461bf",
+                "725669716f41fa8a",
+                "30ee8d8f85d9e78b",
+                "38ab647c7b3610e4"
+            ]
+        ]
+    },
+    {
+        "id": "6e743479094a0f39",
+        "type": "mqtt in",
+        "z": "61b5947659e38c7e",
+        "name": "",
+        "topic": "iot/sensor/2/data",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "fdb129b08da5589b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 860,
+        "wires": [
+            [
+                "f5618655325029a3",
+                "f740c9817ece3eec",
+                "b240e01363b53346",
+                "b7bb1939e251c472"
+            ]
+        ]
+    },
+    {
+        "id": "5ec9bbffb2fe4535",
+        "type": "ui-gauge",
+        "z": "61b5947659e38c7e",
+        "name": "Sensor 2 Temperature",
+        "group": "98104007b495d333",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Sensor 2 gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1320,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2419e51dac574d2d",
+        "type": "ui-gauge",
+        "z": "61b5947659e38c7e",
+        "name": "Sensor 1 Temperature",
+        "group": "98104007b495d333",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Sensor 1 gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 560,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4171f714463461bf",
+        "type": "change",
+        "z": "61b5947659e38c7e",
+        "name": "change 1",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature_c",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "Sensor 1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "2419e51dac574d2d",
+                "ca81b11a68c463f8"
+            ]
+        ]
+    },
+    {
+        "id": "f5618655325029a3",
+        "type": "change",
+        "z": "61b5947659e38c7e",
+        "name": "change 2",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature_c",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "Sensor 2",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 700,
+        "y": 820,
+        "wires": [
+            [
+                "5ec9bbffb2fe4535",
+                "ca81b11a68c463f8"
+            ]
+        ]
+    },
+    {
+        "id": "cbae458c2399d6ad",
+        "type": "ui-text",
+        "z": "61b5947659e38c7e",
+        "group": "ae7c37b1620c87b2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Sensor 1 Alarm",
+        "label": "Sensor 1 Alarm",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 580,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "e40e207168aefa4e",
+        "type": "ui-text",
+        "z": "61b5947659e38c7e",
+        "group": "ae7c37b1620c87b2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Sensor 2 Alarm",
+        "label": "Sensor 2 Alarm",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 700,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "725669716f41fa8a",
+        "type": "change",
+        "z": "61b5947659e38c7e",
+        "name": "change1.1",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "msg.payload.alarm",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 290,
+        "y": 20,
+        "wires": [
+            [
+                "cbae458c2399d6ad"
+            ]
+        ]
+    },
+    {
+        "id": "f740c9817ece3eec",
+        "type": "change",
+        "z": "61b5947659e38c7e",
+        "name": "change2.1",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "msg.payload.alarm",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 310,
+        "y": 1000,
+        "wires": [
+            [
+                "e40e207168aefa4e"
+            ]
+        ]
+    },
+    {
+        "id": "ca81b11a68c463f8",
+        "type": "ui-chart",
+        "z": "61b5947659e38c7e",
+        "group": "98104007b495d333",
+        "name": "Live Temperature History",
+        "label": "Live Temperature History",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1590,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "30ee8d8f85d9e78b",
+        "type": "function",
+        "z": "61b5947659e38c7e",
+        "name": "Format Sensor 1 Alarm",
+        "func": "\nif (msg.payload.alarm === true) {\n    msg.payload = \"ALARM ACTIVE\";\n} else {\n    msg.payload = \"NORMAL\";\n}\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 80,
+        "wires": [
+            [
+                "cbae458c2399d6ad"
+            ]
+        ]
+    },
+    {
+        "id": "b240e01363b53346",
+        "type": "function",
+        "z": "61b5947659e38c7e",
+        "name": "Format Sensor 2 Alarm",
+        "func": "if (msg.payload.alarm === true) {\n    msg.payload = \"ALARM ACTIVE\";\n} else {\n    msg.payload = \"NORMAL\";\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 920,
+        "wires": [
+            [
+                "e40e207168aefa4e"
+            ]
+        ]
+    },
+    {
+        "id": "54c4deac8b8b63e8",
+        "type": "ui-number-input",
+        "z": "61b5947659e38c7e",
+        "group": "19e132e445cc7f4f",
+        "name": "Sensor 1 Threshold",
+        "label": "Sensor 1 Threshold (°C)",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": "0.5",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 670,
+        "y": 380,
+        "wires": [
+            [
+                "34a4741da44fc709"
+            ]
+        ]
+    },
+    {
+        "id": "0f092095856eb3bd",
+        "type": "ui-number-input",
+        "z": "61b5947659e38c7e",
+        "group": "19e132e445cc7f4f",
+        "name": "Sensor 2 Threshold ",
+        "label": "Sensor 2 Threshold (°C)",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": "0.5",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 710,
+        "y": 500,
+        "wires": [
+            [
+                "8ed6ee2c477e14a2"
+            ]
+        ]
+    },
+    {
+        "id": "34a4741da44fc709",
+        "type": "function",
+        "z": "61b5947659e38c7e",
+        "name": "Prepare Sensor 1 Threshold",
+        "func": "const threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {\n    return null;\n}\n\nmsg.payload = JSON.stringify({\n    cmd: \"SET_THRESHOLD\",\n    sensor_id: 1,\n    threshold_c: threshold\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 380,
+        "wires": [
+            [
+                "5692f692cf77ba0f"
+            ]
+        ]
+    },
+    {
+        "id": "8ed6ee2c477e14a2",
+        "type": "function",
+        "z": "61b5947659e38c7e",
+        "name": "Prepare Sensor 2 Threshold",
+        "func": "\nconst threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold < 0 || threshold > 100) {\n    return null;\n}\n\nmsg.payload = JSON.stringify({\n    cmd: \"SET_THRESHOLD\",\n    sensor_id: 2,\n    threshold_c: threshold\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 480,
+        "wires": [
+            [
+                "5692f692cf77ba0f"
+            ]
+        ]
+    },
+    {
+        "id": "5692f692cf77ba0f",
+        "type": "mqtt out",
+        "z": "61b5947659e38c7e",
+        "name": "",
+        "topic": "iot/command/threshold",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "fdb129b08da5589b",
+        "x": 1280,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "38ab647c7b3610e4",
+        "type": "function",
+        "z": "61b5947659e38c7e",
+        "name": "Sensor 1 Online Status",
+        "func": "\nconst previousTimer = context.get(\"offlineTimer\");\n\nif (previousTimer) {\n    clearTimeout(previousTimer);\n}\n\n// A new reading means Sensor 1 is online.\nnode.send({ payload: \"ONLINE\" });\n\n// If no new reading arrives within 15 seconds,\n// change the status to OFFLINE.\nconst timer = setTimeout(() => {\n    node.send({ payload: \"OFFLINE\" });\n    context.set(\"offlineTimer\", null);\n}, 15000);\n\ncontext.set(\"offlineTimer\", timer);\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 260,
+        "wires": [
+            [
+                "325bab52d624ca3a"
+            ]
+        ]
+    },
+    {
+        "id": "b7bb1939e251c472",
+        "type": "function",
+        "z": "61b5947659e38c7e",
+        "name": "Sensor 2 Online Status",
+        "func": "const previousTimer = context.get(\"offlineTimer\");\n\nif (previousTimer) {\n    clearTimeout(previousTimer);\n}\n\nnode.send({ payload: \"ONLINE\" });\n\nconst timer = setTimeout(() => {\n    node.send({ payload: \"OFFLINE\" });\n    context.set(\"offlineTimer\", null);\n}, 15000);\n\ncontext.set(\"offlineTimer\", timer);\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 740,
+        "wires": [
+            [
+                "12466b6809358a27"
+            ]
+        ]
+    },
+    {
+        "id": "325bab52d624ca3a",
+        "type": "ui-text",
+        "z": "61b5947659e38c7e",
+        "group": "0df46477bb7625d8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Sensor 1 Connection",
+        "label": "Sensor 1 Connection",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 680,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "12466b6809358a27",
+        "type": "ui-text",
+        "z": "61b5947659e38c7e",
+        "group": "0df46477bb7625d8",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Sensor 2 Connection",
+        "label": "Sensor 2 Connection",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 740,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "de735d303f2fbe84",
+        "type": "mqtt in",
+        "z": "61b5947659e38c7e",
+        "name": "",
+        "topic": "iot/gateway/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "fdb129b08da5589b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 1120,
+        "wires": [
+            [
+                "d7d38552261ca21d"
+            ]
+        ]
+    },
+    {
+        "id": "d7d38552261ca21d",
+        "type": "debug",
+        "z": "61b5947659e38c7e",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "af32e7f4edc5b476",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.33.0"
+        }
+    }
+]
